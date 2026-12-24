@@ -164,6 +164,23 @@
           (q.revelada ? 'Ver las dos respuestas' : (q.respondi ? 'Ver mi respuesta' : 'Responder')) + '</button>' +
           '</div>';
 
+        // --- hablar ---
+        var com = d.comunicacion;
+        if (com) {
+          html += '<div class="card">' +
+            '<h2>Hablar con ' + C.esc(otro) + '</h2>' +
+            '<p class="sub mt-6">' +
+            (com.sin_leer ? com.sin_leer + ' mensaje' + (com.sin_leer === 1 ? '' : 's') + ' sin leer.' : 'El chat está al día.') +
+            (com.siento_pendiente ? ' Hay ' + com.siento_pendiente + ' cosa' + (com.siento_pendiente === 1 ? '' : 's') + ' que ' + C.esc(otro) + ' te quiere decir.' : '') +
+            '</p>' +
+            '<div class="fila-botones mt-14">' +
+            '<button class="btn chico" type="button" data-ir="chat">Ir al chat</button>' +
+            '<button class="btn ghost chico" type="button" data-ir="siento">Lo que siento</button>' +
+            '</div>' +
+            (com.pausa ? '<p class="tiny mt-10">Hay una pausa andando. <button class="chat-atajo" type="button" data-ir="pausa">Verla</button></p>' : '') +
+            '</div>';
+        }
+
         // --- banco ---
         html += '<div class="card">' +
           '<h2>Banco de preguntas</h2>' +

@@ -215,6 +215,7 @@
 
   var ICONOS = {
     hoy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-6.5-4.1-6.5-9A3.9 3.9 0 0 1 12 8.4 3.9 3.9 0 0 1 18.5 11c0 4.9-6.5 9-6.5 9z"/></svg>',
+    chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7A2.5 2.5 0 0 1 17.5 16H10l-4.5 3.5V16H6.5A2.5 2.5 0 0 1 4 13.5z"/></svg>',
     espacio: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-5.5h5V20"/></svg>',
     perfil: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.5 20c1.4-3.6 4.2-5.3 7.5-5.3s6.1 1.7 7.5 5.3"/></svg>'
   };
@@ -224,6 +225,8 @@
     return '<nav class="nav" aria-label="Menú principal">' +
       '<button class="tab' + (activo === 'hoy' ? ' on' : '') + '" type="button" data-ir="hoy">' +
       '<span class="punto">' + ICONOS.hoy + '</span>Hoy</button>' +
+      '<button class="tab' + (activo === 'chat' ? ' on' : '') + '" type="button" data-ir="chat">' +
+      '<span class="punto">' + ICONOS.chat + '</span>Chat</button>' +
       '<button class="tab' + (activo === 'espacio' ? ' on' : '') + '" type="button" data-ir="espacio">' +
       '<span class="punto">' + ICONOS.espacio + '</span>Espacio</button>' +
       '<button class="tab' + (activo === 'perfil' ? ' on' : '') + '" type="button" data-ir="perfil">' +
