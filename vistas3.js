@@ -77,6 +77,12 @@
       var citaTexto = nodo.querySelector('#chat-cita-texto');
       var avisoEscribiendo = nodo.querySelector('#chat-escribiendo');
       var ultimoMs = 0, responderA = '', ultimoEscribiendo = 0, ultimoLeido = '';
+      var MI_AVATAR = (E && E.perfil && E.perfil.avatar === 'mabel') ? 'mabel' : 'denni';
+      var OTRO_AVATAR = 'mabel';
+      (function () {
+        var ms = (E && E.pareja && E.pareja.miembros) || [];
+        for (var i = 0; i < ms.length; i++) if (!ms[i].soy_yo) OTRO_AVATAR = (ms[i].avatar === 'mabel' ? 'mabel' : 'denni');
+      })();
 
       function pintarStickers() {
         var html = '<div class="stickers-grid">';
@@ -113,7 +119,10 @@
         var cuerpo = m.tipo === 'sticker'
           ? '<div class="cuerpo sticker-solo">' + stickerHtml(m.sticker) + '</div>'
           : '<div class="cuerpo">' + C.esc(m.texto) + '</div>';
-        return '<div class="burbuja ' + quien + (m.urgente ? ' urgente' : '') + '" data-id="' + m.id + '">' +
+        var av = mio ? MI_AVATAR : OTRO_AVATAR;
+        return '<div class="fila-chat ' + quien + '">' +
+          '<span class="avatar-chat"><img src="assets/avatar-' + av + '.jpg?v=1" alt=""></span>' +
+          '<div class="burbuja ' + quien + (m.urgente ? ' urgente' : '') + '" data-id="' + m.id + '">' +
           (m.urgente ? '<div class="urgente-tag">Urgente</div>' : '') +
           citaHtml + cuerpo +
           '<div class="pie">' + hora(m.creado) +
@@ -126,7 +135,7 @@
           '<div class="emoji-fila oculto" data-emoji-para="' + m.id + '">' +
           EMOJIS.map(function (e) { return '<button type="button" class="emoji-op" data-emoji="' + e + '" data-msg="' + m.id + '">' + e + '</button>'; }).join('') +
           '</div>' +
-          '</div>';
+          '</div></div>';
       }
 
       function agregar(mensajes, reemplazar) {

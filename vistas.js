@@ -294,8 +294,8 @@
 
   function personaMini(persona, etiqueta) {
     var avatar = persona && persona.avatar ? persona.avatar : 'mabel';
-    return '<div class="persona"><span class="carita"><img src="assets/chars/' + (avatar === 'mabel' ? 'mabel' : 'angel') +
-      '-cara.svg" alt=""></span><div class="datos"><div class="nombre">' +
+    return '<div class="persona"><span class="carita"><img src="assets/avatar-' + (avatar === 'mabel' ? 'mabel' : 'denni') +
+      '.jpg?v=1" alt=""></span><div class="datos"><div class="nombre">' +
       C.esc(persona && persona.nombre ? persona.nombre : '—') + '</div>' +
       '<div class="detalle">' + C.esc(etiqueta) + '</div></div></div>';
   }

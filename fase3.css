@@ -118,3 +118,11 @@
 
 /* la barra de abajo llega al borde: el alto que reserva la pantalla es justo el de la barra */
 .nav { margin-bottom: calc(-96px - env(safe-area-inset-bottom, 0px)); }
+
+/* avatar chiquito del que habla, al lado de su mensaje */
+.fila-chat { display: flex; align-items: flex-end; gap: 6px; }
+.fila-chat.yo { justify-content: flex-end; }
+.fila-chat .burbuja { max-width: calc(84% - 34px); }
+.avatar-chat { width: 28px; height: 28px; flex: 0 0 28px; border-radius: 50%; overflow: hidden;
+  background: #FFE9F0; border: 1.5px solid #fff; box-shadow: 0 1px 3px rgba(226,166,190,.35); margin-bottom: 3px; }
+.avatar-chat img { width: 100%; height: 100%; object-fit: cover; display: block; }
