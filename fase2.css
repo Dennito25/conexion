@@ -113,3 +113,7 @@ textarea:focus { outline: 2px solid var(--rosa-bebe); outline-offset: 1px; }
 .chip-filtro.on { background: var(--rosa-pastel); color: var(--rosa-hondo); border-color: var(--rosa-bebe); }
 .banco-item { padding: 12px 14px; border-radius: 16px; background: var(--tarjeta-2); border: var(--sombra-borde); margin-top: 8px; font-size: .9rem; line-height: 1.4; }
 .banco-item .meta { font-size: .72rem; color: var(--tinta-tenue); margin-top: 5px; text-transform: uppercase; letter-spacing: .5px; font-weight: 700; }
+
+/* el saludo usa las caritas chiquitas, no los personajes grandes */
+.saludo .carita { width: 46px; height: 46px; flex: 0 0 auto; }
+.saludo .carita img { width: 46px; height: 46px; object-fit: contain; }

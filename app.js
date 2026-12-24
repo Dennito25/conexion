@@ -400,7 +400,7 @@
             Estado.pareja = r.pareja;
             aplicarPreferencias(r.perfil);
             var activa = r.pareja && r.pareja.pareja && r.pareja.pareja.estado === 'activa';
-            ir(activa ? 'espacio' : 'vincular');
+            ir(activa ? 'hoy' : 'vincular');
           }).catch(function (e) {
             btn.disabled = false; btn.textContent = 'Entrar';
             mostrarAviso(nodo, '#err-entrar', mensajeDe(e));
@@ -463,7 +463,7 @@
           aplicarPreferencias(r.perfil);
           brindis('Clave cambiada. Ya estás adentro.');
           var activa = r.pareja && r.pareja.pareja && r.pareja.pareja.estado === 'activa';
-          ir(activa ? 'espacio' : 'vincular');
+          ir(activa ? 'hoy' : 'vincular');
         }).catch(function (e) {
           btn.disabled = false; btn.textContent = 'Cambiar mi clave';
           err.textContent = mensajeDe(e);
