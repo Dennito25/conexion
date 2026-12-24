@@ -11,8 +11,10 @@
 .chat-barra { align-items: center; }
 
 /* --- chat --- */
-.chat-pantalla { padding-bottom: 150px; }
-.chat-hilo { display: flex; flex-direction: column; gap: 10px; padding: 4px 2px 8px; }
+.chat-pantalla { padding-bottom: 0; height: 100vh; height: 100dvh; max-height: 100dvh;
+  overflow: hidden; }
+.chat-hilo { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; gap: 10px; padding: 4px 2px 8px; }
 .chat-vacio { padding: 10px 0 20px; }
 .carita-chat { width: 76px; margin: 0 auto 6px; }
 .carita-chat svg { width: 76px; height: 76px; }
@@ -47,9 +49,9 @@
 .chat-escribiendo { min-height: 18px; font-size: .74rem; color: var(--tinta-tenue); font-style: italic; padding: 0 4px; }
 
 .chat-composer {
-  position: fixed; left: 50%; transform: translateX(-50%); bottom: 76px; width: min(520px, calc(100% - 24px));
-  background: var(--blanco); border-radius: 22px; padding: 8px 10px 6px; box-shadow: 0 -6px 20px rgba(200,140,170,.18);
-  border: var(--sombra-borde); z-index: 6;
+  position: static; left: auto; transform: none; bottom: auto; width: auto; flex: 0 0 auto;
+  margin: 6px 0 0; background: var(--blanco); border-radius: 20px; padding: 8px 10px 6px;
+  box-shadow: 0 -2px 12px rgba(200,140,170,.14); border: var(--sombra-borde); z-index: 6;
 }
 .chat-linea { display: flex; align-items: flex-end; gap: 6px; }
 .chat-linea textarea {
@@ -66,8 +68,9 @@
 .chat-cita { display: flex; align-items: center; gap: 8px; background: var(--crema); border-radius: 12px; padding: 5px 8px; margin-bottom: 6px; font-size: .76rem; color: var(--tinta-suave); }
 .chat-cita button { border: none; background: transparent; font-size: 1rem; cursor: pointer; color: var(--tinta-tenue); }
 
-.chat-paneles { position: fixed; left: 50%; transform: translateX(-50%); bottom: 150px; width: min(520px, calc(100% - 24px));
-  background: var(--blanco); border-radius: 20px; border: var(--sombra-borde); box-shadow: 0 8px 24px rgba(200,140,170,.22); z-index: 7; max-height: 46vh; overflow-y: auto; }
+.chat-paneles { position: static; left: auto; transform: none; bottom: auto; width: auto; flex: 0 0 auto;
+  margin: 6px 0 0; background: var(--blanco); border-radius: 20px; border: var(--sombra-borde);
+  box-shadow: 0 8px 24px rgba(200,140,170,.22); z-index: 7; max-height: 38vh; overflow-y: auto; }
 .stickers-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 10px; }
 .sticker-op { border: none; background: transparent; cursor: pointer; }
 .frases-lista { display: grid; gap: 6px; padding: 10px; }
@@ -106,3 +109,7 @@
 }
 .lista-pasos { padding-left: 18px; font-size: .9rem; line-height: 1.5; color: var(--tinta-suave); }
 .lista-pasos li { margin-top: 6px; }
+
+/* el chat vive dentro de la pantalla: la barra de abajo nunca tapa el campo de escritura */
+.chat-pantalla .nav { flex: 0 0 auto; }
+.chat-pantalla .chat-escribiendo { flex: 0 0 auto; }

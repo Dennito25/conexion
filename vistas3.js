@@ -63,6 +63,13 @@
     },
     montar: function (nodo, E) {
       var hilo = nodo.querySelector('#chat-hilo');
+      // con el teclado abierto, el hilo se mantiene abajo y el campo siempre a la vista
+      function alFondo() { try { hilo.scrollTop = hilo.scrollHeight; } catch (e) { } }
+      var campoTexto = nodo.querySelector('#chat-texto');
+      if (campoTexto) campoTexto.addEventListener('focus', function () { setTimeout(alFondo, 260); });
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', function () { setTimeout(alFondo, 120); });
+      }
       var cajaTexto = nodo.querySelector('#chat-texto');
       var panelSt = nodo.querySelector('#panel-stickers');
       var panelFr = nodo.querySelector('#panel-frases');
