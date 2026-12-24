@@ -326,6 +326,13 @@
         '</div>' +
 
         '<div class="card">' +
+        '<div class="chip rosa">Para los dos</div>' +
+        '<h2 class="mt-10">Lo de ustedes</h2>' +
+        '<p class="sub mt-6">Gratitud, acuerdos, reunión semanal, citas, metas, recuerdos y calendario.</p>' +
+        '<button class="btn full mt-14" type="button" data-ir="convivencia">Entrar a Nosotros</button>' +
+        '</div>' +
+
+        '<div class="card">' +
         '<div class="chip menta">Ya está andando</div>' +
         '<h2 class="mt-10">Cómo se sienten hoy</h2>' +
         '<p class="sub mt-6">El ánimo del día y la pregunta de cada día ya están en la pestaña «Hoy». ' +

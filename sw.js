@@ -1,5 +1,5 @@
 /* CONEXIÓN · service worker: la app abre aunque el internet vaya y venga. */
-var CACHE = 'conexion-f3-v2';
+var CACHE = 'conexion-f4-v2';
 var ARCHIVOS = [
   './',
   './index.html',
@@ -10,6 +10,8 @@ var ARCHIVOS = [
   './vistas3.js',
   './stickers.js',
   './fase3.css',
+  './fase4.css',
+  './vistas4.js',
   './fase2.css',
   './config.js',
   './manifest.webmanifest',

@@ -1,0 +1,56 @@
+/* CONEXIÓN · Fase 4 — conexión y convivencia */
+
+/* centro */
+.hub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.hub { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 8px;
+  border: 0; border-radius: 18px; background: #FFF7F4; color: var(--tinta, #4A3A3D);
+  font: inherit; font-size: 13px; text-align: center; cursor: pointer;
+  box-shadow: 0 2px 0 rgba(0,0,0,.05), inset 0 1px 0 #fff; }
+.hub:active { transform: translateY(1px); }
+.hub-emoji { font-size: 22px; line-height: 1; }
+
+/* chips de radar y categorías */
+.radar-chips, #c-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip-btn { border: 1.5px solid #F3D7DE; background: #fff; color: #6B4A52; border-radius: 999px;
+  padding: 8px 13px; font: inherit; font-size: 13px; cursor: pointer; }
+.chip-btn.on { background: #FFE3EC; border-color: #E58AA8; color: #8A3F57; font-weight: 600; }
+
+/* frasco */
+.frasco { display: flex; flex-direction: column; align-items: center; }
+.frasco-tapa { width: 54px; height: 12px; border-radius: 8px 8px 3px 3px; background: #E9C9A8; }
+.frasco-cuerpo { width: 96px; height: 104px; border-radius: 14px 14px 20px 20px;
+  background: linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,225,234,.85));
+  border: 2px solid #F0CBD6; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; color: #A05A72; }
+.frasco-cuerpo span { font-size: 26px; font-weight: 700; }
+.frasco-cuerpo small { font-size: 10px; letter-spacing: .04em; text-transform: uppercase; }
+
+.papelito { background: #FFFDF8; border: 1px solid #F2E7DC; border-left: 4px solid #E58AA8;
+  border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; }
+.papelito.mio { border-left-color: #9FC4E8; background: #FBFDFF; }
+.papelito p { margin: 0 0 4px; font-size: 14px; }
+.papelito.abierto { animation: aparecer .45s ease; }
+@keyframes aparecer { from { opacity: 0; transform: translateY(6px) scale(.98); } to { opacity: 1; transform: none; } }
+
+/* tarjetas chicas */
+.mini-card { background: #fff; border-radius: 16px; padding: 12px 14px; margin-bottom: 10px;
+  box-shadow: 0 2px 0 rgba(0,0,0,.04), inset 0 1px 0 #fff; }
+.mini-card .fila { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.pill { font-size: 11px; padding: 3px 9px; border-radius: 999px; background: #F1ECEA; color: #6B5B5E; white-space: nowrap; }
+.pill.ok { background: #DFF3E5; color: #2F7A4C; }
+.pill.alerta { background: #FDE7D6; color: #9A5A22; }
+
+/* ideas de citas */
+.idea { font-size: 17px; line-height: 1.35; color: #7A3F55; font-weight: 600; }
+
+/* metas */
+.barra-progreso { height: 9px; border-radius: 999px; background: #F1E7EA; overflow: hidden; }
+.barra-progreso span { display: block; height: 100%; border-radius: 999px;
+  background: linear-gradient(90deg, #FFC9D9, #E58AA8); }
+
+/* recuerdos */
+.foto-recuerdo { width: 100%; border-radius: 12px; display: block; }
+
+/* campos de la fase (reusa .campo de app.css) */
+.fase4 select { width: 100%; padding: 11px 12px; border-radius: 12px; border: 1.5px solid #EFDCE1;
+  background: #fff; font: inherit; font-size: 15px; color: #4A3A3D; }
