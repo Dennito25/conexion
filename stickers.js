@@ -46,5 +46,32 @@
 
   S.carita = svg('<circle cx="32" cy="32" r="22" fill="#FFF6EC" stroke="#E58AA8" stroke-width="2.4"/>' + RUBOR + '<circle cx="24" cy="28" r="2.4" fill="#46383A"/><circle cx="40" cy="28" r="2.4" fill="#46383A"/><path d="M24 38c2.6 4 13.4 4 16 0" stroke="#46383A" stroke-width="2" fill="none" stroke-linecap="round"/>');
 
+
+  /* --- stickers de imagen (dibujos kawaii recortados, una sola hoja de sprites) --- */
+  function sprite(i, alt) {
+    var col = i % 6, fila = Math.floor(i / 6);
+    var x = (col * 100 / 5), y = (fila * 100 / 2);
+    return '<span class="sticker-img" role="img" aria-label="' + alt + '" style="background-image:url(assets/stickers.png?v=20);background-position:' + x + '% ' + y + '%"></span>';
+  }
+
+  S['corazon-flecha'] = sprite(0, 'corazón con flecha');
+  S['ramo-rosas'] = sprite(1, 'ramo de rosas');
+  S['globos'] = sprite(2, 'globos de corazón');
+  S['chocolate'] = sprite(3, 'chocolates');
+  S['tarjeta-corazon'] = sprite(4, 'tarjeta con corazón');
+  S['carta'] = sprite(5, 'carta de amor');
+  S['bombones'] = sprite(6, 'bombones');
+  S['flechas'] = sprite(7, 'flechas de cupido');
+  S['telefonos'] = sprite(8, 'teléfonos con corazón');
+  S['sobre-alas'] = sprite(9, 'sobre con alas');
+  S['nube-corazones'] = sprite(10, 'nube con corazones');
+  S['varita'] = sprite(11, 'varita mágica');
+  S['frutilla'] = sprite(12, 'frutilla con chocolate');
+  S['candado'] = sprite(13, 'candado con llave');
+  S['frasco'] = sprite(14, 'frasco de corazones');
+  S['cupcake'] = sprite(15, 'cupcake con corazón');
+  S['cerezas'] = sprite(16, 'cerezas');
+  S['arcoiris'] = sprite(17, 'arcoíris');
+
   window.CONEXION_STICKERS = S;
 })();
