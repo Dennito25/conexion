@@ -1,5 +1,5 @@
 /* CONEXIÓN · service worker: la app abre aunque el internet vaya y venga. */
-var CACHE = 'conexion-f3-v1';
+var CACHE = 'conexion-f3-v2';
 var ARCHIVOS = [
   './',
   './index.html',

@@ -190,8 +190,8 @@
 
         html += '<div class="card">' +
           '<div class="chip azul">Lo que viene</div>' +
-          '<p class="sub mt-10">El chat, el frasco de gratitud y los acuerdos llegan en las próximas fases. ' +
-          'Por ahora este espacio es el ánimo de cada uno y la pregunta del día.</p>' +
+          '<p class="sub mt-10">Ya pueden hablar en el chat, decir lo que sienten y pedir una pausa cuando haga falta. ' +
+          'El frasco de gratitud y los acuerdos llegan en las próximas fases.</p>' +
           '</div>';
 
         caja.innerHTML = html;
