@@ -321,7 +321,8 @@
       return '<div class="pantalla" style="padding-top:6px">' +
         '<div class="barra"><div><div class="tiny">CONEXIÓN</div><h1>Nuestro espacio</h1></div></div>' +
         '<div class="card suave centro">' +
-        '<div class="dupla">' + personaMini(yo, 'tú') + '<span class="corazon-medio">♥</span>' + personaMini(otro, 'tu pareja') + '</div>' +
+        '<div class="pareja-hero"><img src="assets/pareja.jpg?v=1" alt="Nosotros dos" loading="lazy"></div>' +
+        '<div class="dupla mt-14">' + personaMini(yo, 'tú') + '<span class="corazon-medio">♥</span>' + personaMini(otro, 'tu pareja') + '</div>' +
         '<div class="chip menta mt-14">juntos desde el ' + C.esc(desde) + '</div>' +
         '</div>' +
 
@@ -335,8 +336,8 @@
         '<div class="card">' +
         '<div class="chip menta">Ya está andando</div>' +
         '<h2 class="mt-10">Cómo se sienten hoy</h2>' +
-        '<p class="sub mt-6">El ánimo del día y la pregunta de cada día ya están en la pestaña «Hoy». ' +
-        'El chat, el frasco de gratitud y los acuerdos llegan en las próximas fases.</p>' +
+        '<p class="sub mt-6">El ánimo del día y la pregunta de cada día están en la pestaña «Hoy». ' +
+        'El chat, lo que sienten, la pausa y todo lo de ustedes ya están andando.</p>' +
         '<button class="btn full mt-14" type="button" data-ir="hoy">Ir a Hoy</button>' +
         '</div>' +
 

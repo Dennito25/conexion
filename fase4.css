@@ -54,3 +54,26 @@
 /* campos de la fase (reusa .campo de app.css) */
 .fase4 select { width: 100%; padding: 11px 12px; border-radius: 12px; border: 1.5px solid #EFDCE1;
   background: #fff; font: inherit; font-size: 15px; color: #4A3A3D; }
+
+/* la foto de ellos dos */
+.pareja-hero { border-radius: 20px; overflow: hidden; background: #FFE9F0; box-shadow: 0 4px 0 rgba(226,166,190,.18); }
+.pareja-hero img { display: block; width: 100%; height: auto; aspect-ratio: 676 / 474;
+  object-fit: cover; object-position: center 42%; }
+.pareja-hero.chica img { aspect-ratio: 676 / 380; object-position: center 38%; }
+@media (min-width: 480px) { .pareja-hero.chica img { aspect-ratio: 676 / 300; } }
+
+/* encabezado del inicio, con la foto de ellos dos */
+.saludo-kawaii { align-items: center; gap: 14px; padding: 14px 16px; border-radius: 24px;
+  background: linear-gradient(135deg, #FFE3EE 0%, #FFF3E6 55%, #E8F3FD 100%);
+  border: 1.5px solid #FFD8E6; box-shadow: 0 4px 0 rgba(226,166,190,.18), inset 0 1px 0 #fff; }
+.saludo-foto { width: 64px; height: 64px; flex: 0 0 auto; border-radius: 50%; overflow: hidden;
+  border: 3px solid #fff; background: #FFE9F0; box-shadow: 0 3px 10px rgba(226,166,190,.35); }
+.saludo-foto img { width: 100%; height: 100%; object-fit: cover; object-position: center 42%; display: block; }
+.saludo-texto { min-width: 0; }
+.saludo-texto .tiny { letter-spacing: .14em; }
+.saludo-texto h1 { font-size: 1.16rem; line-height: 1.15; margin-top: 2px; }
+.saludo-frase { font-size: .72rem; color: var(--tinta-tenue); margin-top: 4px; line-height: 1.3; }
+
+/* las caritas de la app, redondas y con el fondo parejo */
+.carita { border-radius: 50%; overflow: hidden; background: #FFE9F0; }
+.carita img { display: block; width: 100%; height: 100%; object-fit: cover; }

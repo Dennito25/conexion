@@ -61,6 +61,11 @@
     montar: function (nodo) {
       var caja = nodo.querySelector('#contenido');
       caja.innerHTML =
+        '<div class="card suave centro">' +
+        '<div class="pareja-hero chica"><img src="assets/pareja.jpg?v=1" alt="Nosotros dos" loading="lazy"></div>' +
+        '<h2 class="mt-14">Nosotros dos</h2>' +
+        '<p class="sub mt-6">Este es su pequeño mundo: lo que sienten, lo que acuerdan y lo que sueñan.</p>' +
+        '</div>' +
         '<div class="card" id="c-radar"><h2>Radar de hoy</h2><p class="sub mt-6">Qué necesita cada uno ahora mismo. Se comparte solo lo que marcas.</p>' +
         '<div class="radar-chips mt-12" id="radar-chips"></div></div>' +
         '<div class="card"><h2>Mi pequeño gesto de hoy</h2><p class="sub mt-6" id="gesto-txt">…</p>' +

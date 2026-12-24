@@ -101,11 +101,13 @@
     html: function (E) {
       var yo = E.perfil ? E.perfil.nombre : '';
       return '<div class="pantalla" style="padding-top:6px">' +
-        '<div class="saludo">' +
-        '<div class="caritas">' + C.carita(E.perfil && E.perfil.avatar) +
-        '<span class="corazon-chico">♥</span><span class="carita"><img src="assets/chars/' +
-        (avatarOtro(DIA) === 'mabel' ? 'mabel' : 'angel') + '-cara.svg" alt=""></span></div>' +
-        '<div><div class="tiny">CONEXIÓN</div><h1>' + C.esc(saludo()) + (yo ? ', ' + C.esc(yo.split(' ')[0]) : '') + '</h1></div>' +
+        '<div class="saludo saludo-kawaii">' +
+        '<div class="saludo-foto"><img src="assets/pareja-cuadrada.jpg?v=1" alt="Nosotros dos"></div>' +
+        '<div class="saludo-texto">' +
+        '<div class="tiny">CONEXIÓN</div>' +
+        '<h1>' + C.esc(saludo()) + (yo ? ', ' + C.esc(yo.split(' ')[0]) : '') + '</h1>' +
+        '<div class="saludo-frase">Aquí están los dos, en su pequeño mundo ♥</div>' +
+        '</div>' +
         '</div>' +
         '<div id="contenido">' + C.bloqueCargando('Abriendo el día de ustedes…') + '</div>' +
         '</div>' + C.nav('hoy');
