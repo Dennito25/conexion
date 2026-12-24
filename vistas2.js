@@ -102,7 +102,7 @@
       var yo = E.perfil ? E.perfil.nombre : '';
       return '<div class="pantalla" style="padding-top:6px">' +
         '<div class="saludo saludo-kawaii">' +
-        '<div class="saludo-foto"><img src="assets/pareja-cuadrada.jpg?v=1" alt="Nosotros dos"></div>' +
+        '<div class="saludo-foto"><img src="assets/pareja.jpg?v=1" alt="Nosotros dos"></div>' +
         '<div class="saludo-texto">' +
         '<div class="tiny">CONEXIÓN</div>' +
         '<h1>' + C.esc(saludo()) + (yo ? ', ' + C.esc(yo.split(' ')[0]) : '') + '</h1>' +

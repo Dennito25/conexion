@@ -66,9 +66,10 @@
 .saludo-kawaii { align-items: center; gap: 14px; padding: 14px 16px; border-radius: 24px;
   background: linear-gradient(135deg, #FFE3EE 0%, #FFF3E6 55%, #E8F3FD 100%);
   border: 1.5px solid #FFD8E6; box-shadow: 0 4px 0 rgba(226,166,190,.18), inset 0 1px 0 #fff; }
-.saludo-foto { width: 64px; height: 64px; flex: 0 0 auto; border-radius: 50%; overflow: hidden;
+.saludo-foto { width: 92px; height: 64px; flex: 0 0 auto; border-radius: 18px; overflow: hidden;
   border: 3px solid #fff; background: #FFE9F0; box-shadow: 0 3px 10px rgba(226,166,190,.35); }
-.saludo-foto img { width: 100%; height: 100%; object-fit: cover; object-position: center 42%; display: block; }
+.saludo-foto img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; }
+.saludo-kawaii { width: 100%; }
 .saludo-texto { min-width: 0; }
 .saludo-texto .tiny { letter-spacing: .14em; }
 .saludo-texto h1 { font-size: 1.16rem; line-height: 1.15; margin-top: 2px; }
