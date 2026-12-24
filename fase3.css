@@ -114,4 +114,4 @@
 .chat-pantalla .chat-escribiendo { flex: 0 0 auto; }
 
 /* la pantalla del chat manda: sin el espacio reservado para la barra, la barra queda al ras del borde */
-.pantalla:has(> .chat-pantalla) { padding-bottom: 0; }
+.pantalla:has(.chat-pantalla) { padding-bottom: 0; }
