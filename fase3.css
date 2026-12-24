@@ -115,3 +115,6 @@
 
 /* la pantalla del chat manda: sin el espacio reservado para la barra, la barra queda al ras del borde */
 .pantalla:has(.chat-pantalla) { padding-bottom: 0; }
+
+/* la barra de abajo llega al borde: el alto que reserva la pantalla es justo el de la barra */
+.nav { margin-bottom: calc(-96px - env(safe-area-inset-bottom, 0px)); }
