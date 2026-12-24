@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es-CL" data-tema="dia" data-letra="normal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF6EC">
+<title>CONEXIÓN · nuestro pequeño mundo</title>
+<meta name="description" content="Un espacio privado para dos.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CONEXIÓN">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="marco">
+    <div class="fondo" aria-hidden="true"></div>
+    <div class="app" id="app">
+      <div class="cargando-inicial" id="cargando-inicial">
+        <img src="assets/chars/pareja-enamorados.svg" alt="" class="cargando-arte">
+        <div class="cargando-texto">CONEXIÓN</div>
+      </div>
+    </div>
+    <div class="aviso-sin-conexion" id="aviso-offline" hidden>Sin conexión. Lo que escribas se guarda cuando vuelva el internet.</div>
+  </div>
+  <div class="modal-fondo" id="modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+      <h2 id="modal-titulo"></h2>
+      <p id="modal-texto"></p>
+      <div class="modal-botones">
+        <button class="btn ghost" id="modal-no" type="button">Cancelar</button>
+        <button class="btn" id="modal-si" type="button">Sí</button>
+      </div>
+    </div>
+  </div>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script src="vistas.js"></script>
+</body>
+</html>
