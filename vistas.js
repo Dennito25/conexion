@@ -253,7 +253,7 @@
           if (activa) {
             guardarCodigo(null);
             C.brindis('¡Listo! Este es el espacio de ustedes.');
-            C.ir('espacio');
+            C.ir('hoy');
           } else {
             C.pintar('vincular');
           }
@@ -326,10 +326,11 @@
         '</div>' +
 
         '<div class="card">' +
-        '<div class="chip azul">Lo que viene</div>' +
+        '<div class="chip menta">Ya está andando</div>' +
         '<h2 class="mt-10">Cómo se sienten hoy</h2>' +
-        '<p class="sub mt-6">El ánimo del día, la pregunta de cada día y el frasco de gratitud llegan en la Fase 2. ' +
-        'Ahora mismo esta app hace una sola cosa: las cuentas de ustedes y el espacio compartido.</p>' +
+        '<p class="sub mt-6">El ánimo del día y la pregunta de cada día ya están en la pestaña «Hoy». ' +
+        'El chat, el frasco de gratitud y los acuerdos llegan en las próximas fases.</p>' +
+        '<button class="btn full mt-14" type="button" data-ir="hoy">Ir a Hoy</button>' +
         '</div>' +
 
         '<div class="card">' +

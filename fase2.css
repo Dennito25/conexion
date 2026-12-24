@@ -1,0 +1,115 @@
+/* CONEXIÓN · Fase 2: ánimo y preguntas.
+   Usa los mismos colores y el mismo estilo 3D de app.css. */
+
+.saludo { display: flex; align-items: center; gap: 12px; }
+.saludo .caritas { display: flex; align-items: center; }
+.saludo .caritas .carita { margin-right: -10px; }
+.saludo h1 { font-size: 1.3rem; line-height: 1.15; }
+.saludo .corazon-chico { font-size: 13px; color: var(--rosa); margin: 0 2px; }
+
+.mensaje-dia {
+  margin-top: 10px; padding: 12px 14px; border-radius: 18px;
+  background: linear-gradient(180deg, var(--rosa-pastel), var(--crema));
+  color: var(--tinta-suave); font-size: .86rem; line-height: 1.45;
+}
+
+/* --- estados emocionales --- */
+.mood-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
+.mood {
+  display: flex; align-items: center; gap: 9px; padding: 12px 12px; cursor: pointer;
+  border-radius: 18px; border: var(--sombra-borde); background: var(--tarjeta-2);
+  box-shadow: 0 5px 0 rgba(226,166,190,.18), 0 8px 16px rgba(200,140,170,.10);
+  font: inherit; color: var(--tinta); text-align: left;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.mood:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(226,166,190,.35); }
+.mood .emoji { font-size: 22px; line-height: 1; }
+.mood .nombre { font-size: .88rem; font-weight: 600; }
+.mood.on {
+  border-color: var(--rosa); background: linear-gradient(180deg, #FFF, var(--rosa-pastel));
+  box-shadow: 0 5px 0 rgba(196,97,138,.28), 0 10px 18px rgba(196,97,138,.18);
+}
+
+.int-botones { display: flex; gap: 8px; margin-top: 10px; }
+.int-botones button {
+  flex: 1; padding: 12px 0; border-radius: 16px; cursor: pointer; font: inherit; font-weight: 700;
+  border: var(--sombra-borde); background: var(--tarjeta-2); color: var(--tinta-suave);
+  box-shadow: 0 4px 0 rgba(226,166,190,.18);
+}
+.int-botones button.on {
+  background: linear-gradient(180deg, var(--celeste-pastel), #fff); color: var(--azul-hondo);
+  border-color: var(--celeste); box-shadow: 0 4px 0 rgba(91,143,199,.25);
+}
+.int-botones button:active { transform: translateY(2px); box-shadow: none; }
+
+textarea {
+  width: 100%; min-height: 92px; resize: vertical; font: inherit; color: var(--tinta);
+  background: var(--tarjeta-2); border: var(--sombra-borde); border-radius: 18px;
+  padding: 12px 14px; box-shadow: inset 0 2px 4px rgba(200,140,170,.08);
+}
+textarea:focus { outline: 2px solid var(--rosa-bebe); outline-offset: 1px; }
+
+.compartir {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 14px; border-radius: 18px; border: var(--sombra-borde); background: var(--tarjeta-2);
+  margin-top: 12px;
+}
+.compartir .t { font-size: .9rem; font-weight: 600; }
+.compartir .d { font-size: .76rem; color: var(--tinta-tenue); }
+.interruptor {
+  position: relative; width: 56px; height: 32px; border-radius: 20px; cursor: pointer;
+  border: none; background: #EAD9E1; box-shadow: inset 0 2px 4px rgba(120,80,95,.18);
+  transition: background .18s ease; flex: 0 0 auto;
+}
+.interruptor::after {
+  content: ''; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%;
+  background: #fff; box-shadow: 0 2px 4px rgba(120,80,95,.28); transition: transform .18s ease;
+}
+.interruptor[aria-checked="true"] { background: var(--menta); }
+.interruptor[aria-checked="true"]::after { transform: translateX(24px); }
+
+.animo-resumen { display: flex; align-items: center; gap: 12px; }
+.animo-resumen .emoji { font-size: 34px; line-height: 1; }
+.animo-resumen .cual { font-weight: 700; font-size: 1rem; }
+.puntos-int { display: inline-flex; gap: 3px; margin-top: 4px; }
+.puntos-int i { width: 7px; height: 7px; border-radius: 50%; background: #EFD7E0; display: block; }
+.puntos-int i.on { background: var(--rosa); }
+
+/* --- pregunta del día --- */
+.pregunta-texto { font-size: 1.08rem; line-height: 1.35; font-weight: 600; margin-top: 8px; }
+.etiqueta-nivel { font-size: .72rem; text-transform: uppercase; letter-spacing: .6px; color: var(--tinta-tenue); font-weight: 700; }
+.estado-pill {
+  display: inline-block; padding: 5px 11px; border-radius: 999px; font-size: .74rem; font-weight: 700;
+  background: var(--rosa-pastel); color: var(--rosa-hondo); margin-top: 10px;
+}
+.estado-pill.espera { background: var(--celeste-pastel); color: var(--azul-hondo); }
+.estado-pill.listo { background: var(--menta-pastel); color: var(--menta-hondo); }
+
+.revelacion { margin-top: 12px; display: grid; gap: 10px; }
+.respuesta {
+  border-radius: 18px; padding: 12px 14px; border: var(--sombra-borde); background: var(--tarjeta-2);
+  box-shadow: 0 4px 0 rgba(226,166,190,.14);
+}
+.respuesta .quien { display: flex; align-items: center; gap: 8px; font-size: .8rem; font-weight: 700; color: var(--tinta-suave); }
+.respuesta .dicho { margin-top: 7px; font-size: .95rem; line-height: 1.45; white-space: pre-wrap; }
+.respuesta.mia { background: linear-gradient(180deg, #fff, var(--rosa-pastel)); }
+.respuesta.suya { background: linear-gradient(180deg, #fff, var(--celeste-pastel)); }
+
+.comentarios { margin-top: 12px; display: grid; gap: 8px; }
+.comentario { padding: 10px 12px; border-radius: 14px; background: var(--tarjeta-2); border: var(--sombra-borde); font-size: .88rem; }
+.comentario .quien { font-size: .74rem; font-weight: 700; color: var(--tinta-tenue); margin-bottom: 3px; }
+.comentario.mio { background: linear-gradient(180deg, #fff, var(--rosa-pastel)); }
+
+.sugeridas { display: grid; gap: 8px; margin-top: 10px; }
+.sugerida { padding: 11px 13px; border-radius: 16px; background: var(--crema); border: var(--sombra-borde); font-size: .86rem; color: var(--tinta-suave); }
+
+/* --- banco de preguntas --- */
+.filtros { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 8px; -webkit-overflow-scrolling: touch; }
+.filtros::-webkit-scrollbar { display: none; }
+.chip-filtro {
+  flex: 0 0 auto; padding: 9px 13px; border-radius: 999px; cursor: pointer; font: inherit; font-size: .8rem; font-weight: 600;
+  border: var(--sombra-borde); background: var(--tarjeta-2); color: var(--tinta-suave);
+}
+.chip-filtro.on { background: var(--rosa-pastel); color: var(--rosa-hondo); border-color: var(--rosa-bebe); }
+.banco-item { padding: 12px 14px; border-radius: 16px; background: var(--tarjeta-2); border: var(--sombra-borde); margin-top: 8px; font-size: .9rem; line-height: 1.4; }
+.banco-item .meta { font-size: .72rem; color: var(--tinta-tenue); margin-top: 5px; text-transform: uppercase; letter-spacing: .5px; font-weight: 700; }
