@@ -121,7 +121,7 @@
           : '<div class="cuerpo">' + C.esc(m.texto) + '</div>';
         var av = mio ? MI_AVATAR : OTRO_AVATAR;
         return '<div class="fila-chat ' + quien + '">' +
-          '<span class="avatar-chat"><img src="assets/avatar-' + av + '.jpg?v=1" alt=""></span>' +
+          '<span class="avatar-chat"><img src="assets/avatar-' + av + '.jpg?v=2" alt=""></span>' +
           '<div class="burbuja ' + quien + (m.urgente ? ' urgente' : '') + '" data-id="' + m.id + '">' +
           (m.urgente ? '<div class="urgente-tag">Urgente</div>' : '') +
           citaHtml + cuerpo +
