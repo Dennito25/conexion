@@ -112,3 +112,6 @@
 /* el chat vive dentro de la pantalla: la barra de abajo nunca tapa el campo de escritura */
 .chat-pantalla .nav { flex: 0 0 auto; }
 .chat-pantalla .chat-escribiendo { flex: 0 0 auto; }
+
+/* la pantalla del chat manda: sin el espacio reservado para la barra, la barra queda al ras del borde */
+.pantalla:has(> .chat-pantalla) { padding-bottom: 0; }
