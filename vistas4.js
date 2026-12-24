@@ -4,8 +4,8 @@
 (function () {
   'use strict';
   var C = window.CONEXION;
-  if (!C || !C.VISTAS) return;
-  var V = C.VISTAS;
+  if (!C) return;
+  var V = window.CONEXION_VISTAS = window.CONEXION_VISTAS || {};
   var esc = C.esc;
 
   var NECESIDADES = [
