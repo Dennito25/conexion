@@ -16,7 +16,7 @@
     cansancio: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#C4618A" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="8" width="16" height="8" rx="2.5"/><path d="M20.5 11v2"/><path d="M6 12h6"/></svg>',
     celos: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#C4618A" stroke-width="1.8" stroke-linecap="round"><path d="M12 4.5c3 2.4 6 4.6 6 8a6 6 0 0 1-12 0c0-3.4 3-5.6 6-8z"/><path d="M9.5 13.5c.6.8 1.5 1.2 2.5 1.2"/></svg>',
     otro: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#C4618A" stroke-width="1.8" stroke-linecap="round"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7A2.5 2.5 0 0 1 17.5 16H10l-4.5 3.5V16H6.5A2.5 2.5 0 0 1 4 13.5z"/></svg>',
-    manos: '<svg viewBox="0 0 64 64" width="46" height="46" fill="none" stroke="#E58AA8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 30V18a4 4 0 0 1 8 0v10"/><path d="M44 30V18a4 4 0 0 0-8 0v10"/><path d="M14 32c0-3 2-5 5-5h26c3 0 5 2 5 5v8c0 7-6 12-13 12h-10c-7 0-13-5-13-12z"/><path d="M32 26v12"/></svg>'
+    manos: '<svg viewBox="0 0 64 64" width="46" height="46" fill="none" stroke="#E58AA8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20a5 5 0 0 1 5-5h14a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5h-6l-6 5v-5h-2a5 5 0 0 1-5-5z"/><path d="M36 28a5 5 0 0 1 5-5h10a5 5 0 0 1 5 5v7a5 5 0 0 1-5 5h-1v5l-6-5h-3a5 5 0 0 1-5-5z"/></svg>'
   };
 
   var SITUACIONES = [
