@@ -1,0 +1,237 @@
+/* CONEXIÓN · Fase 5 — el mediador, sin pagar nada.
+   Un tercero neutral: cada uno escribe a ciegas, y cuando los dos
+   escribieron, ordena las dos versiones y propone caminos.
+   Las reglas y los textos viven en el backend; acá solo se muestra. */
+(function () {
+  'use strict';
+  var C = window.CONEXION;
+  if (!C) return;
+  var V = window.CONEXION_VISTAS = window.CONEXION_VISTAS || {};
+  var esc = C.esc;
+
+  var SITUACIONES = [
+    ['plata', '💸', 'Plata'],
+    ['tiempo', '⏰', 'Tiempo'],
+    ['familia', '👨‍👩‍👧', 'Familia'],
+    ['cansancio', '😮‍💨', 'Cansancio'],
+    ['celos', '💭', 'Celos'],
+    ['otro', '💬', 'Otra cosa']
+  ];
+
+  var Estado = { situacion: 'otro', datos: null, cargando: true, error: '' };
+
+  function pantalla(titulo, volver) {
+    return '<div class="pantalla">' + C.barra(titulo, volver) +
+      '<div id="contenido">' + C.bloqueCargando('Abriendo el mediador…') + '</div></div>';
+  }
+
+  function chipsSituacion(activa) {
+    var h = '<div class="sit-chips">';
+    for (var i = 0; i < SITUACIONES.length; i++) {
+      h += '<button class="sit-chip' + (activa === SITUACIONES[i][0] ? ' on' : '') + '" type="button" data-sit="' +
+        SITUACIONES[i][0] + '"><span>' + SITUACIONES[i][1] + '</span>' + esc(SITUACIONES[i][2]) + '</button>';
+    }
+    return h + '</div>';
+  }
+
+  // ---------------- escribir mi parte ----------------
+  function pintarFormulario(caja, d) {
+    var previa = d && d.escribi;
+    caja.innerHTML =
+      '<div class="card suave">' +
+      '<div class="mediador-arte">🤝</div>' +
+      '<h2>Un tercero neutral</h2>' +
+      '<p class="sub mt-6">Cada uno escribe por su lado. Ninguno ve lo del otro hasta que los dos hayan escrito. Después se ordena todo y se proponen caminos. Acá no se decide quién tiene razón.</p>' +
+      '</div>' +
+      '<div class="card">' +
+      '<h2>¿De qué es la conversación?</h2>' +
+      chipsSituacion(Estado.situacion) +
+      '<div class="campo mt-16"><label for="m-paso">Qué pasó, en tus palabras</label>' +
+      '<textarea id="m-paso" rows="4" maxlength="600" placeholder="Ej: anoche llegué y no me saludaron, y me sentí fuera de lugar.">' + esc(previa ? d.mi_que_paso : '') + '</textarea>' +
+      '<div class="pista">Sin acusar. Cuenta lo que viviste.</div></div>' +
+      '<div class="campo mt-10"><label for="m-necesito">Qué necesitas tú</label>' +
+      '<textarea id="m-necesito" rows="3" maxlength="600" placeholder="Ej: necesito que me escuchen cuando llego, aunque sea un minuto.">' + esc(previa ? d.mi_que_necesito : '') + '</textarea></div>' +
+      '<div class="aviso error oculto" id="m-error" role="alert"></div>' +
+      '<button class="btn full mt-14" type="button" id="m-enviar">' + (previa ? 'Guardar mis cambios' : 'Escribir mi parte') + '</button>' +
+      '<p class="tiny mt-10">Lo que escribas queda guardado para esta conversación. ' + esc(d && d.su_nombre ? d.su_nombre : 'La otra persona') + ' no lo ve hasta escribir lo suyo.</p>' +
+      '</div>';
+
+    var chips = caja.querySelector('.sit-chips');
+    chips.addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-sit]');
+      if (!b) return;
+      Estado.situacion = b.getAttribute('data-sit');
+      Array.prototype.forEach.call(chips.querySelectorAll('[data-sit]'), function (x) {
+        x.classList.toggle('on', x.getAttribute('data-sit') === Estado.situacion);
+      });
+    });
+
+    caja.querySelector('#m-enviar').addEventListener('click', function () {
+      var b = caja.querySelector('#m-enviar');
+      var err = caja.querySelector('#m-error');
+      var paso = caja.querySelector('#m-paso').value.trim();
+      var nec = caja.querySelector('#m-necesito').value.trim();
+      err.classList.add('oculto');
+      if (paso.length < 10) { err.textContent = 'Cuenta un poco más qué pasó, aunque sea una frase.'; err.classList.remove('oculto'); return; }
+      if (nec.length < 5) { err.textContent = 'Escribe qué necesitas tú, aunque sea en pocas palabras.'; err.classList.remove('oculto'); return; }
+      b.disabled = true;
+      b.textContent = 'Guardando…';
+      C.api('mediador.escribir', { situacion: Estado.situacion, que_paso: paso, que_necesito: nec })
+        .then(function (r) {
+          Estado.datos = r;
+          C.brindis('Guardado. Se abre cuando escriba la otra persona.');
+          pintar(caja);
+        })
+        .catch(function (e) {
+          b.disabled = false;
+          b.textContent = 'Escribir mi parte';
+          err.textContent = C.mensajeDe(e);
+          err.classList.remove('oculto');
+        });
+    });
+  }
+
+  // ---------------- esperando a la otra persona ----------------
+  function pintarEspera(caja, d) {
+    caja.innerHTML =
+      '<div class="card centro espera-mediador">' +
+      '<div class="candado">🔒</div>' +
+      '<h2>Ya está tu parte</h2>' +
+      '<p class="sub mt-6">Se abre sola cuando ' + esc(d.su_nombre) + ' escriba la suya. Así ninguno de los dos escribe mirando al otro.</p>' +
+      '<div class="mi-partecita mt-14"><div class="tiny">Lo que escribiste</div>' +
+      '<p class="sub">' + esc(d.mi_que_paso) + '</p>' +
+      '<p class="tiny mt-6">Lo que necesitas: ' + esc(d.mi_que_necesito) + '</p></div>' +
+      '</div>' +
+      '<div class="card"><h2>Mientras esperan</h2>' +
+      '<p class="sub mt-6">Nada de mandar mensajes para «explicar mejor». Lo que querías decir ya está escrito, y eso es lo que va a leer.</p>' +
+      '<button class="btn ghost full mt-14" type="button" id="m-editar">Cambiar lo que escribí</button>' +
+      '<button class="btn ghost full mt-10" type="button" id="m-revisar">Ver si ya escribió</button>' +
+      '</div>';
+
+    caja.querySelector('#m-editar').addEventListener('click', function () { pintarFormulario(caja, d); });
+    caja.querySelector('#m-revisar').addEventListener('click', function (e) {
+      var b = e.currentTarget;
+      b.disabled = true;
+      b.textContent = 'Revisando…';
+      C.api('mediador.estado').then(function (r) { Estado.datos = r; pintar(caja); })
+        .catch(function (err) { b.disabled = false; b.textContent = 'Ver si ya escribió'; C.brindis(C.mensajeDe(err), 'error'); });
+    });
+  }
+
+  // ---------------- la lectura ----------------
+  function pintarLectura(caja, d) {
+    var L = d.lectura;
+    if (!L) { pintarFormulario(caja, d); return; }
+    var html = '<div class="card suave lectura-cabeza">' +
+      '<div class="tiny">Conversación de los dos</div>' +
+      '<h2>' + esc(L.situacion_nombre) + '</h2>' +
+      '<p class="sub mt-6">' + esc(L.puente) + '</p></div>';
+
+    html += '<div class="card"><h2>En qué coinciden</h2><ul class="lista-coincide mt-6">';
+    for (var i = 0; i < L.coinciden.length; i++) html += '<li>' + esc(L.coinciden[i]) + '</li>';
+    html += '</ul></div>';
+
+    html += '<div class="card"><h2>Lo que dijo cada uno</h2>' +
+      '<div class="version"><div class="tiny">Tú</div>' +
+      '<p class="sub">' + esc(L.mio.dice) + '</p>' +
+      '<p class="tiny mt-6">Necesitas: ' + esc(L.mio.necesita) + '</p>' +
+      (L.mio.etiquetas.length ? '<div class="etiquetas">' + L.mio.etiquetas.map(function (e) { return '<span>' + esc(e) + '</span>'; }).join('') + '</div>' : '') +
+      '</div>' +
+      '<div class="version otra"><div class="tiny">' + esc(d.su_nombre) + '</div>' +
+      '<p class="sub">' + esc(L.suyo.dice) + '</p>' +
+      '<p class="tiny mt-6">Necesita: ' + esc(L.suyo.necesita) + '</p>' +
+      (L.suyo.etiquetas.length ? '<div class="etiquetas">' + L.suyo.etiquetas.map(function (e) { return '<span>' + esc(e) + '</span>'; }).join('') + '</div>' : '') +
+      '</div>' +
+      '<p class="sub mt-14">' + esc(L.distinto) + '</p></div>';
+
+    html += '<div class="card"><h2>Caminos posibles</h2>';
+    for (var j = 0; j < L.caminos.length; j++) {
+      html += '<div class="camino"><div class="tiny">' + esc(L.caminos[j].titulo) + '</div>' +
+        '<p class="sub">' + esc(L.caminos[j].texto) + '</p></div>';
+    }
+    html += '</div>';
+
+    html += '<div class="card cierre-mediador"><p>' + esc(L.cierre) + '</p></div>';
+    html += '<div class="fila-botones mt-10">' +
+      '<button class="btn ghost chico" type="button" id="m-otra">Otra conversación</button>' +
+      '<button class="btn chico" type="button" id="m-acuerdo">Guardar un acuerdo</button></div>';
+
+    caja.innerHTML = html;
+
+    caja.querySelector('#m-otra').addEventListener('click', function () {
+      C.confirmar('¿Empezar otra conversación?', 'Se cierra esta y se abre una nueva, en blanco, para los dos.', 'Sí, empezar', 'Mejor no')
+        .then(function (si) {
+          if (!si) return;
+          C.api('mediador.cerrar').then(function (r) { Estado.datos = r; Estado.situacion = 'otro'; pintarFormulario(caja, null); })
+            .catch(function (e) { C.brindis(C.mensajeDe(e), 'error'); });
+        });
+    });
+    caja.querySelector('#m-acuerdo').addEventListener('click', function () {
+      C.ir('acuerdos');
+    });
+  }
+
+  function pintar(caja) {
+    var d = Estado.datos;
+    if (!d) { pintarFormulario(caja, null); return; }
+    if (d.listo) { pintarLectura(caja, d); return; }
+    if (d.escribi) { pintarEspera(caja, d); return; }
+    pintarFormulario(caja, d);
+  }
+
+  V.mediador = {
+    html: function () { return pantalla('El mediador', 'convivencia'); },
+    montar: function (nodo) {
+      var caja = nodo.querySelector('#contenido');
+      C.api('mediador.estado').then(function (r) {
+        Estado.datos = r;
+        Estado.situacion = r.mi_situacion || 'otro';
+        pintar(caja);
+      }).catch(function (e) {
+        caja.innerHTML = '<div class="card"><h2>No se pudo abrir</h2><p class="sub mt-6">' + esc(C.mensajeDe(e)) + '</p>' +
+          '<button class="btn full mt-14" type="button" id="m-reintentar">Probar otra vez</button></div>';
+        caja.querySelector('#m-reintentar').addEventListener('click', function () { C.ir('mediador'); });
+      });
+    }
+  };
+
+  // ---------------- entradas ----------------
+  // 1. Una tarjeta en el centro "Nosotros".
+  (function () {
+    var v = V.convivencia;
+    if (!v) return;
+    var montarOriginal = v.montar;
+    v.montar = function (nodo, E, o) {
+      if (montarOriginal) montarOriginal.call(v, nodo, E, o);
+      var grid = nodo.querySelector('.hub-grid');
+      if (!grid) return;
+      var b = document.createElement('button');
+      b.className = 'hub';
+      b.type = 'button';
+      b.setAttribute('data-ir', 'mediador');
+      b.innerHTML = '<span class="hub-emoji">🤝</span>El mediador';
+      grid.insertBefore(b, grid.firstChild);
+    };
+  })();
+
+  // 2. Una salida desde la PAUSA.
+  (function () {
+    var v = V.pausa;
+    if (!v) return;
+    var montarOriginal = v.montar;
+    v.montar = function (nodo, E, o) {
+      if (montarOriginal) montarOriginal.call(v, nodo, E, o);
+      var cont = nodo.querySelector('.pantalla');
+      if (!cont || cont.querySelector('#salida-mediador')) return;
+      var div = document.createElement('div');
+      div.id = 'salida-mediador';
+      div.className = 'card salida-mediador';
+      div.innerHTML = '<h2>Cuando pase el enojo</h2>' +
+        '<p class="sub mt-6">Si quieren ordenar lo que pasó sin gritarse, el mediador escucha a los dos por separado y después les muestra los caminos.</p>' +
+        '<button class="btn full mt-14" type="button" data-ir="mediador">Abrir el mediador</button>';
+      cont.appendChild(div);
+    };
+  })();
+
+  window.CONEXION_MEDIADOR = { Estado: Estado, pintar: pintar };
+})();

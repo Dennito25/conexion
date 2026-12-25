@@ -1,7 +1,7 @@
 /* CONEXIÓN · service worker: la app abre aunque el internet vaya y venga,
    y recibe los avisos (Web Push) aunque la app esté cerrada. */
 
-var CACHE = 'conexion-f6-v1';
+var CACHE = 'conexion-f5-v1';
 var CACHE_ESTADO = 'conexion-estado';
 
 var ARCHIVOS = [
@@ -17,6 +17,8 @@ var ARCHIVOS = [
   './fase4.css',
   './fase6.css',
   './fase6.js',
+  './fase5.css',
+  './fase5.js',
   './assets/pareja.jpg',
   './assets/pareja-cuadrada.jpg',
   './assets/avatar-denni.jpg',
