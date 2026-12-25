@@ -9,13 +9,23 @@
   var V = window.CONEXION_VISTAS = window.CONEXION_VISTAS || {};
   var esc = C.esc;
 
+  var IC = {
+    plata: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#C4618A" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v8"/><path d="M14.5 9.5c-.6-.7-1.5-1-2.5-1-1.4 0-2.5.7-2.5 1.8s1 1.5 2.5 1.8 2.5.7 2.5 1.9-1.1 1.8-2.5 1.8c-1 0-1.9-.3-2.5-1"/></svg>',
+    tiempo: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#C4618A" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg>',
+    familia: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#C4618A" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="9" r="2.6"/><circle cx="16" cy="9" r="2.6"/><path d="M3.5 18c.9-2.6 2.6-3.8 4.5-3.8s3.6 1.2 4.5 3.8"/><path d="M12.5 18c.9-2.6 2.6-3.8 4.5-3.8"/></svg>',
+    cansancio: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#C4618A" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="8" width="16" height="8" rx="2.5"/><path d="M20.5 11v2"/><path d="M6 12h6"/></svg>',
+    celos: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#C4618A" stroke-width="1.8" stroke-linecap="round"><path d="M12 4.5c3 2.4 6 4.6 6 8a6 6 0 0 1-12 0c0-3.4 3-5.6 6-8z"/><path d="M9.5 13.5c.6.8 1.5 1.2 2.5 1.2"/></svg>',
+    otro: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#C4618A" stroke-width="1.8" stroke-linecap="round"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7A2.5 2.5 0 0 1 17.5 16H10l-4.5 3.5V16H6.5A2.5 2.5 0 0 1 4 13.5z"/></svg>',
+    manos: '<svg viewBox="0 0 64 64" width="46" height="46" fill="none" stroke="#E58AA8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 30V18a4 4 0 0 1 8 0v10"/><path d="M44 30V18a4 4 0 0 0-8 0v10"/><path d="M14 32c0-3 2-5 5-5h26c3 0 5 2 5 5v8c0 7-6 12-13 12h-10c-7 0-13-5-13-12z"/><path d="M32 26v12"/></svg>'
+  };
+
   var SITUACIONES = [
-    ['plata', '💸', 'Plata'],
-    ['tiempo', '⏰', 'Tiempo'],
-    ['familia', '👨‍👩‍👧', 'Familia'],
-    ['cansancio', '😮‍💨', 'Cansancio'],
-    ['celos', '💭', 'Celos'],
-    ['otro', '💬', 'Otra cosa']
+    ['plata', IC.plata, 'Plata'],
+    ['tiempo', IC.tiempo, 'Tiempo'],
+    ['familia', IC.familia, 'Familia'],
+    ['cansancio', IC.cansancio, 'Cansancio'],
+    ['celos', IC.celos, 'Celos'],
+    ['otro', IC.otro, 'Otra cosa']
   ];
 
   var Estado = { situacion: 'otro', datos: null, cargando: true, error: '' };
@@ -39,7 +49,7 @@
     var previa = d && d.escribi;
     caja.innerHTML =
       '<div class="card suave">' +
-      '<div class="mediador-arte">🤝</div>' +
+      '<div class="mediador-arte">' + IC.manos + '</div>' +
       '<h2>Un tercero neutral</h2>' +
       '<p class="sub mt-6">Cada uno escribe por su lado. Ninguno ve lo del otro hasta que los dos hayan escrito. Después se ordena todo y se proponen caminos. Acá no se decide quién tiene razón.</p>' +
       '</div>' +
@@ -95,7 +105,7 @@
   function pintarEspera(caja, d) {
     caja.innerHTML =
       '<div class="card centro espera-mediador">' +
-      '<div class="candado">🔒</div>' +
+      '<div class="candado">' + IC.manos + '</div>' +
       '<h2>Ya está tu parte</h2>' +
       '<p class="sub mt-6">Se abre sola cuando ' + esc(d.su_nombre) + ' escriba la suya. Así ninguno de los dos escribe mirando al otro.</p>' +
       '<div class="mi-partecita mt-14"><div class="tiny">Lo que escribiste</div>' +
