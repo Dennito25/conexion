@@ -1,17 +1,49 @@
 {
+  "id": "./",
   "name": "CONEXIÓN · nuestro pequeño mundo",
   "short_name": "CONEXIÓN",
-  "description": "Un espacio privado para dos.",
+  "description": "Un espacio privado para dos: la pregunta del día, el chat, el frasco de gratitud y la reunión de la semana.",
   "lang": "es-CL",
+  "dir": "ltr",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait",
   "background_color": "#FFF6EC",
   "theme_color": "#FFF6EC",
+  "categories": ["lifestyle", "social"],
+  "prefer_related_applications": false,
   "icons": [
+    { "src": "assets/icon-96.png", "sizes": "96x96", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-144.png", "sizes": "144x144", "type": "image/png", "purpose": "any" },
     { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-384.png", "sizes": "384x384", "type": "image/png", "purpose": "any" },
     { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
     { "src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "La pregunta de hoy",
+      "short_name": "Pregunta",
+      "description": "Responder la pregunta del día",
+      "url": "./index.html#/pregunta",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Chat",
+      "short_name": "Chat",
+      "description": "Hablar con la otra persona",
+      "url": "./index.html#/chat",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Reunión semanal",
+      "short_name": "Reunión",
+      "description": "La reunión de los dos, una vez por semana",
+      "url": "./index.html#/reunion",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
   ]
 }
