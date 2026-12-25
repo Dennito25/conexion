@@ -87,3 +87,23 @@ html[data-tema="noche"] .cierre-mediador { background: var(--tarjeta); }
 
 .salida-mediador { margin-top: 14px; }
 .lectura-cabeza h2 { margin-bottom: 2px; }
+
+.proteccion { border-color: #E7B7C6; }
+.ayuda-numeros { display: grid; gap: 10px; }
+.ayuda-linea {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: var(--tinta);
+  background: var(--tarjeta-2);
+  border: var(--sombra-borde);
+  border-radius: 18px;
+  padding: 14px 16px;
+}
+.ayuda-linea b {
+  font-size: 22px;
+  color: var(--rosa-hondo);
+  min-width: 62px;
+}
+.ayuda-linea span { font-size: 14px; color: var(--tinta-suave); line-height: 1.35; }

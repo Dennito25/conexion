@@ -181,9 +181,38 @@
     });
   }
 
+  // ---------------- cuando hay miedo o violencia ----------------
+  function pintarProteccion(caja, d) {
+    if (d.para_mi) {
+      caja.innerHTML =
+        '<div class="card proteccion">' +
+        '<h2>Acá paramos</h2>' +
+        '<p class="sub mt-6">Lo que contaste no se media. Cuando hay miedo, gritos, amenazas o golpes, esto no es una pelea de pareja: es algo que necesita ayuda de afuera.</p>' +
+        '<p class="sub mt-10">No le vamos a mostrar esto a ' + esc(d.su_nombre) + ' ni le vamos a decir nada. Lo que escribiste queda acá.</p>' +
+        '<div class="ayuda-numeros mt-14">' +
+        '<a class="ayuda-linea" href="tel:1455"><b>1455</b><span>Oriente en violencia contra las mujeres. Gratis, 24 horas.</span></a>' +
+        '<a class="ayuda-linea" href="tel:133"><b>133</b><span>Carabineros, si estás en peligro ahora.</span></a>' +
+        '</div>' +
+        '<p class="tiny mt-14">Si puedes, cuéntale a alguien de confianza dónde estás y qué está pasando.</p>' +
+        '</div>' +
+        '<div class="fila-botones mt-10"><button class="btn ghost chico" type="button" id="p-volver">Volver</button></div>';
+      caja.querySelector('#p-volver').addEventListener('click', function () { C.ir('hoy'); });
+      return;
+    }
+    caja.innerHTML =
+      '<div class="card">' +
+      '<h2>Esta conversación no sigue por acá</h2>' +
+      '<p class="sub mt-6">El mediador no ordena conversaciones donde aparece miedo o violencia. No te vamos a mostrar lo que escribió la otra persona.</p>' +
+      '<p class="sub mt-10">Si también necesitas hablar con alguien, la línea <b>1455</b> es gratis y atiende a toda hora.</p>' +
+      '</div>' +
+      '<div class="fila-botones mt-10"><button class="btn ghost chico" type="button" id="p-volver2">Volver</button></div>';
+    caja.querySelector('#p-volver2').addEventListener('click', function () { C.ir('hoy'); });
+  }
+
   function pintar(caja) {
     var d = Estado.datos;
     if (!d) { pintarFormulario(caja, null); return; }
+    if (d.proteccion) { pintarProteccion(caja, d); return; }
     if (d.listo) { pintarLectura(caja, d); return; }
     if (d.escribi) { pintarEspera(caja, d); return; }
     pintarFormulario(caja, d);
